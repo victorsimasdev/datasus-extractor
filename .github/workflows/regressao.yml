@@ -53,7 +53,7 @@ jobs:
         run: python ferramentas/regressao.py 2>&1 | tee relatorio-coleta.txt
       - name: Guardar o relatório
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: relatorio-coleta
           path: relatorio-coleta.txt
@@ -77,7 +77,7 @@ jobs:
         run: python ferramentas/verificar_formularios.py 2>&1 | tee relatorio-formularios.txt
       - name: Guardar o relatório
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: relatorio-formularios
           path: relatorio-formularios.txt
@@ -105,7 +105,7 @@ jobs:
         run: python ferramentas/regressao.py --exe dist/ExtratorDATASUS.exe --so sinasc,sih 2>&1 | tee -a relatorio-executavel.txt
       - name: Guardar o relatório
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: relatorio-executavel
           path: relatorio-executavel.txt
